@@ -37,7 +37,7 @@ if change_col == True:  # If we switch column because there is not enough volume
 
 # We move the liquid, notice that we used the calculated pickup_height
 move_vol_multichannel(m300, reagent=Beads, source=Beads.reagent_reservoir[Beads.col],
-                                      dest=work_destinations_cols[i], vol=transfer_vol,
+                                      dest=work_destinations_cols[i], vol=150,
                                       air_gap_vol=air_gap_vol, x_offset=x_offset,
                                       pickup_height=pickup_height, disp_height = -2,
                                       rinse=rinse, blow_out = True, touch_tip=False)
