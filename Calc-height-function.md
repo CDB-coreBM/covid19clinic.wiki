@@ -34,4 +34,13 @@ if change_col == True:  # If we switch column because there is not enough volume
     custom_mix(m300, Beads, Beads.reagent_reservoir[Beads.col],
                                vol=180, rounds=10, blow_out=True, mix_height=0,
                                x_offset = x_offset)
+
+# We move the liquid, notice that we used the calculated pickup_height
+move_vol_multichannel(m300, reagent=Beads, source=Beads.reagent_reservoir[Beads.col],
+                                      dest=work_destinations_cols[i], vol=transfer_vol,
+                                      air_gap_vol=air_gap_vol, x_offset=x_offset,
+                                      pickup_height=pickup_height, disp_height = -2,
+                                      rinse=rinse, blow_out = True, touch_tip=False)
 ```
+
+
