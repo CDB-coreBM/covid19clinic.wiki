@@ -1,7 +1,3 @@
-**Documentation in progress**
-
-
-
 *Height adjustment*
 
 Due to the unavailability of liquid detection on the tip's edge, height position from which the pipette must aspirate has to be fed as a parameter. Going directly to the bottom of each well is not a good mean of procedure, as it could touch the bottom of the well and not aspirate correctly the needed amount of reactive volume, neither sinking the tip to the bottom edge which would induce the flooding of the pipette itself and prompt its malfunction. Furthermore, each reactive container can have different shapes and sizes, which makes the task of calculating the aspiration height non trivial. 
@@ -16,15 +12,27 @@ The function is called as follows:
 ```python
 [pickup_height, change_col] = calc_height(reagent, cross_section_area, aspirate_volume, min_height = 0.5)
 ```
-It returns the pickup_height in mm and the variable change_col that indicates whether the system needs to change the column of the reagent location because it's empty or not.
+It returns the pickup_height in mm and the variable change_col that indicates whether the system needs change d the column of the reagent location because it's empty. This is useful if you want to perform an action when this happens. For example mixing the new reagent location.
 
 The function accepts the following parameters:
 ```
-*Parameters*
+**Parameters**
 
 reagent (obj): A reagent object that contains the relevant information about that liquid, including its location.
 cross_section_area (int): The cross section area of a container. Usually defined once at the beginning of the code.
 aspirate_volume (int): Amount in µl that we want to aspirate from the origin location.
 min_height (float): This is the minimum height in mm that the function will return. If it calculates a height lower than this value it will return this value. This is done to avoid collisions with the bottom of a container. Default is 0.5.
 ```
+**Example**
+`python
+# Calculate pickup_height based on remaining volume and shape of container
+                [pickup_height, change_col] = calc_height(
+                    reagent = Beads, cross_section_area = multi_well_rack_area,
+                    aspirate_volume = transfer_vol * 8, min_height=1)
+                if change_col == True:  # If we switch column because there is not enough volume left in current reservoir column we mix new column
+                    ctx.comment(
+                        'Mixing new reservoir column: ' + str(Beads.col))
+                    custom_mix(m300, Beads, Beads.reagent_reservoir[Beads.col],
+                               vol=180, rounds=10, blow_out=True, mix_height=0,
+                               x_offset = x_offset)
 
