@@ -35,4 +35,4 @@ min_height (float): This is the minimum height in mm that the function will retu
                     custom_mix(m300, Beads, Beads.reagent_reservoir[Beads.col],
                                vol=180, rounds=10, blow_out=True, mix_height=0,
                                x_offset = x_offset)
-
+```
