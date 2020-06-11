@@ -24,15 +24,14 @@ aspirate_volume (int): Amount in µl that we want to aspirate from the origin lo
 min_height (float): This is the minimum height in mm that the function will return. If it calculates a height lower than this value it will return this value. This is done to avoid collisions with the bottom of a container. Default is 0.5.
 ```
 **Example**
-`python
+```python
 # Calculate pickup_height based on remaining volume and shape of container
-                [pickup_height, change_col] = calc_height(
-                    reagent = Beads, cross_section_area = multi_well_rack_area,
-                    aspirate_volume = transfer_vol * 8, min_height=1)
-                if change_col == True:  # If we switch column because there is not enough volume left in current reservoir column we mix new column
-                    ctx.comment(
-                        'Mixing new reservoir column: ' + str(Beads.col))
-                    custom_mix(m300, Beads, Beads.reagent_reservoir[Beads.col],
+[pickup_height, change_col] = calc_height(reagent = Beads, 
+                                          cross_section_area = multi_well_rack_area,
+                                          aspirate_volume = 150, 
+                                          min_height=1)
+if change_col == True:  # If we switch column because there is not enough volume left in current reservoir column we mix new column
+    custom_mix(m300, Beads, Beads.reagent_reservoir[Beads.col],
                                vol=180, rounds=10, blow_out=True, mix_height=0,
                                x_offset = x_offset)
 ```
