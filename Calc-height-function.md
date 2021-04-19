@@ -13,7 +13,7 @@ The function is called as follows:
 ```python
 [pickup_height, change_col] = calc_height(reagent, cross_section_area, aspirate_volume, min_height = 0.5)
 ```
-It returns the pickup_height in mm and the variable change_col that indicates whether the system needs change d the column of the reagent location because it's empty. This is useful if you want to perform an action when this happens. For example mixing the new reagent location.
+It returns the pickup_height in mm and the variable change_col that indicates whether the system needs change the column of the reagent location because it's empty. The change_col variable is useful if you want to perform an action when this happens. For example mixing the new origin of reagent location before start pipetting from it.
 
 The function accepts the following parameters:
 ```
