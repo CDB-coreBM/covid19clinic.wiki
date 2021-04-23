@@ -4,7 +4,31 @@ The developed code has been structured as a step by step process, using a python
 Template structure with examples
 ----------------------
 **Import libraries**
+`  
+import math
+from opentrons.types import Point
+from opentrons import protocol_api
+import time
+import os
+import numpy as np
+from timeit import default_timer as timer
+import json
+from datetime import datetime
+import csv
 
+# metadata
+metadata = {
+    'protocolName': 'Template station',
+    'author': 'José Luis Villanueva (jlvillanueva@clinic.cat)',
+    'source': 'Hospital Clínic Barcelona',
+    'apiLevel': '2.0',
+    'description': 'This is a simple station that can be used as template'
+
+}
+'''
+'technician': '$technician',
+'date': '$date'
+'''`
 
 
 **Define variables**
